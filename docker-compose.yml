@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  hookah:
+    build: .
+    container_name: hookah-lounge
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET:-please-change-me-in-env}
+      - DB_PATH=/app/data/hookah.db
+      - ADMIN_DEFAULT_PASSWORD=${ADMIN_DEFAULT_PASSWORD:-010203}
+    volumes:
+      - ./data:/app/data
+      - ./backups:/app/backups
